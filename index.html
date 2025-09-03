@@ -3,66 +3,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English জানালা </title>
+    
+    <title> English জানালা </title>
+
+   
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        .active { background-color: blue; color:white; }
+        html{
+            scroll-behavior: smooth; /*smooth scrolling */
+        }
+    </style>
+
 </head>
 <body>
     
     
-<!-- Requirements
- Navbar
- Create a navbar with a logo and brand name on the left
- Create three buttons with icons: FAQ, Learn, and Logout
- when clicking the FAQ button user will jump to the FAQ section
- when clicking the Learn button user will jump to the Vocabulary section
- Navbar will be fixed at the top with a bottom border -->
 
 
+
+<!-- 
+Navbar
+ Create a navbar with a logo and brand name on the left ~
+ Create three buttons with icons: FAQ, Learn, and Logout ~
+ when clicking the FAQ button user will jump to the FAQ section ~
+ when clicking the Learn button user will jump to the Vocabulary section ~
+ Navbar will be fixed at the top with a bottom border ~ -->
+
+
+
+
+<!----------------------------------------NAV------------------------------------------------->
+
+
+<header id="nav" class="hidden fixed top-0 w-full bg-white shadow-md z-50" >
+<nav  class="flex justify-between items-center w-11/12 mx-auto p-6 bg-gray-100 border-gray-900 py-6 " >
+        <div class="flex items-center gap-2">
+            <h2 class="font-bold py-1 ">English</h2>
+                
+            <img class="w-[45px]" src="assets/logo.png" alt="English জানালা">
+            <h2 class=" py-1">জানালা</h2>
+        </div>
+
+        <div class="flex gap-4 ">
+            <button onclick="document.getElementById('faq').scrollIntoView()" class="btn btn-outline  btn-primary">
+            <img src="https://img.icons8.com/?size=100&id=63684&format=png&color=000000" class="w-5 h-5" alt="FAQ">
+                FAQ
+            </button>
+            <button onclick="document.getElementById('vocabulary').scrollIntoView()"  class="btn btn-outline btn-primary">
+            <img src="https://img.icons8.com/?size=100&id=s7wsvtnjMNSo&format=png&color=228BE6" class="w-5 h-5" alt="Learn">
+                Learn
+            </button>
+            <button onclick="logout()"  class="btn btn-outline btn-primary">
+            
+            <img  src="https://img.icons8.com/?size=100&id=39777&format=png&color=228BE6" class="w-5 h-5" alt="logout">
+                Logout
+            </button>
+        </div>
+
+</nav>
+</header>
 
 
  
 
 
- 
 
+
+ 
+<!-- 
 Banner
- Create a banner with a title and paragraph along with a login form on the left as Figma
- image on the right as Figma
- Align elements as per the Figma design
+Create a banner with a title and paragraph along with a login form on the left as Figma ~
+ image on the right as Figma ~
+ Align elements as per the Figma design ~ -->
 
-FAQ Section
- Create an FAQ section containing Following questions and answers as Figma
- the difference between var, let, and const
- the difference between map(), forEach(), and filter()
- explain arrow functions and how they are different from regular functions
- how JavaScript Promises work
- how closures work in JavaScript
 
-Footer
- Create a footer that includes the logo and social icons as per Figma
- redirect users to his social profiles in a new Tab when clicking on social icons
 
+ <!-----------------------------------------BANNER--------------------------------------------------->
+
+
+<section id="banner" class="flex justify-between items-center min-h-screen w-11/12 mx-auto ">
+
+<div class="max-w-lg">
+
+<h1 class="text-4xl font-bold mb-4">
+<span class="text-sky-400 ">English</span> is Easy!!
+</h1>
+
+<br>
+
+<p class="font-semibold text-gray-600 mb-6">
+আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ
+</p>
+
+<form onsubmit="login(event)" class="space-y-4">
+<input id="username" class="input  input-border-gray-200 bg-slate-100 rounded w-80" type="text"  placeholder="Enter your Name">
+
+<input id="password" class="input  input-border-gray-200 bg-slate-100 rounded w-80" type="password"  placeholder=".................."><br>
+
+<button class="btn btn-primary" type="submit">
+    Get Started
+</button>
+</form>
+
+
+</div>
+
+<div>
+<img class="w-[400px]" src="assets/hero-student.png" alt="Banner">
+</div>
+
+</section>
+
+
+
+
+
+
+
+<!--  
 Vocabulary Section
- Show a center-aligned heading as Figma
- Create dynamically generated buttons from API-01 for each lesson
- Lesson Buttons will be displayed on page load
- Show a default text that will be displayed in the Vocabulary section initially
- on Clicking a Specific Lesson Button Load All the words from API-02
- Display all words for a selected lesson in a card format, showing:
+1. Show a center-aligned heading as Figma 
+2. Lesson Buttons will be displayed on page load 
+3. Show a default text that will be displayed in the Vocabulary section initially 
+4. Display all words for a selected lesson in a card format, showing:
 
  Word
- Word meaning & pronunciation
- Two buttons with relevant icons as per Figma
+ Word meaning & pronunciation ~
+ Two buttons with relevant icons as per Figma 
  Show *No Word Found message if no words exist for a lesson
  Create functionality to highlight the active lesson button
+ Create dynamically generated buttons from API-01 for each lesson
+ on Clicking a Specific Lesson Button Load All the words from API-02 
 
-Vocabulary Details
- Create functionality to open a modal when clicking the details icon
+
+Create functionality to open a modal when clicking the details icon
  Data will be load from API-03
  modal will displays:
  Word with pronunciation
  Example sentence
  Synonyms
  A "Complete Learning" button to close the modal
+ -->
+
+
+ <!------------------------------------------VOCUBALARY------------------------------------------->
+
+
+<section id="vocabulary" class="hidden w-11/12 mx-auto py-20">
+    <h1 class="text-center mt-10 text-3xl font-bold mb-10"><span class="text-blue-500 ">Let's</span> Learn Vocabularies</h1>
+
+    <div id="lesson-buttons" class="flex justify-center gap-3 mb-8">
+    </div>
+
+    <div id="vocab-container" class="grid grid-cols-3 gap-5">  
+    </div>
+
+
+</section>
+
+
+
+
+<!-- 
+FAQ Section
+ Create an FAQ section containing Following questions and answers as Figma ~
+ the difference between var, let, and const ~
+ the difference between map(), forEach(), and filter() ~
+ explain arrow functions and how they are different from regular functions ~
+ how JavaScript Promises work ~
+ how closures work in JavaScript ~ -->
+
+
+ <!----------------------------------------------FAQ-------------------------------------------->
+
+<section id ="faq" class="hidden py-20 w-11/12 mx-auto">
+
+    <h1 class="text-center text-3xl font-bold mb-10"><span class="text-sky-400 ">Frequently</span> Asked Questions</h1>
+
+    <div class="space-y-5">
+    <div class="collapse collapse-arrow bg-slate-100 m-5 p-5 rounded-lg">
+        <input type="checkbox" />
+        <div class="font-bold collapse-title">1. the difference between map(), forEach(), and filter() 
+        </div>
+        <div class="collapse-content text-gray-700">
+        forEach() → runs through items only to perform actions, gives no new array.map() → processes each item and builds a new array of results.filter() → selects items that meet a condition and returns them in a new array.
+        </div>
+    </div>
+
+    <div class="collapse collapse-arrow bg-slate-100 m-5 p-5 rounded-lg">
+        <input type="checkbox" />
+        <div class="font-bold collapse-title">2. the difference between var, let, and const
+        </div>
+        <div class="collapse-content text-gray-700">
+        var → function-scoped, allows redeclaration, hoisted (can cause bugs).let → block-scoped, can be updated but not redeclared.const → block-scoped, cannot be reassigned (but objects/arrays inside can change).
+        </div>
+    </div>
+
+    <div class="collapse collapse-arrow bg-slate-100 m-5 p-5 rounded-lg">
+        <input type="checkbox" />
+        <div class="font-bold collapse-title">3. explain arrow functions and how they are different from regular functions
+        </div>
+        <div class="collapse-content text-gray-700">
+        Arrow functions are a shorter way to write functions using ()=>.They don’t have their own this or arguments (inherit from surrounding scope).Unlike regular functions, they can’t be used as constructors (new) or have prototype.
+        </div>
+    </div>
+
+    <div class="collapse collapse-arrow bg-slate-100 m-5 p-5 rounded-lg">
+        <input type="checkbox" />
+        <div class="font-bold collapse-title">4. how JavaScript Promises work
+        </div>
+        <div class="collapse-content text-gray-700">
+         A Promise represents a task that will finish in the future (success or failure).It has 3 states: pending → fulfilled → rejected.You handle results with .then() for success and .catch() for errors.
+        </div>
+    </div>
+
+
+    <div class="collapse collapse-arrow bg-slate-100 m-5 p-5 rounded-lg">
+        <input type="checkbox" />
+        <div class="font-bold collapse-title"> 5. how closures work in JavaScript 
+        </div>
+        <div class="collapse-content text-gray-700">
+         A closure is when an inner function remembers variables from its outer function.It lets you access those variables even after the outer function has finished running.Useful for data privacy and creating function factories.
+        </div>
+    </div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- 
+Footer
+ Create a footer that includes the logo and social icons as per Figma ~
+ redirect users to his social profiles in a new Tab when clicking on social icons ~ -->
+
+
+<!----------------------------------------------------FOOTER------------------------------------------------>
+
+<footer class="flex justify-between p-20 border-t-10 border-[#FFEBEB95]">
+
+
+    <div>
+        <div class="flex ">
+            <h2 class="font-bold py-1">English</h3>
+                
+            <img src="assets/logo.png" alt="English জানালা">
+            <h2 class=" py-1">জানালা</h3>
+        </div>
+
+        <p class="font-semibold">
+            ইংরেজি শিখুন সহজে
+        </p>
+        <p class="text-sm text-gray-500">
+            Providing ED-Tech Applications since 2025
+        </p>
+    </div>
+
+
+
+    <div>
+        <div class="flex-col ">
+            <div class="pb-3">
+                <p class="text-gray-500 font-bold">FOLLOW US</p>
+            </div>
+    
+        <div class="flex gap-5">
+            <div>
+                <a href="https://www.facebook.com/" target="_blank">
+                <img src="https://img.icons8.com/?size=100&id=118466&format=png&color=1A1A1A" class ="h-7 w-7" alt="Facebook">
+                </a>
+            </div>
+            <div>
+                <a href="https://www.youtube.com/" target="_blank">
+                <img src="https://img.icons8.com/?size=100&id=62852&format=png&color=1A1A1A" class ="h-7 w-7" alt="YouTube"></div>
+                </a>
+            <div>
+                <a href="https://www.instagram.com/?hl=en" target="_blank">
+                <img src="https://img.icons8.com/?size=100&id=32292&format=png&color=1A1A1A" class ="h-7 w-" alt="Instagram"></div>
+                </a>
+            </div>
+
+    </div>
+
+</footer>
+
+
+
+<!------------------------------------------------MODAL----------------------------------->
+
+<dialog id="wordModal" class="modal">
+    <div class="modal-box">
+
+        <div id="word-details">
+        </div>
+
+        <div class="modal-action">
+            <form method="dialog">    
+            <button class="btn btn-sm btn-primary w-60 mr-55">
+            Complete Learning
+            </button>
+            </form>
+        </div>
+
+    </div>
+</dialog>
+
+
+
+<!----------------------------------------------LOADER-------------------------------->
+
+<section id="loader" class="hidden text-center py-10">
+    <span class="loading loading-spinner loading-lg">
+    </span>
+</section>
+
+
+
+
+
+<!----------------------------------------------JS LINK----------------------------------->
+<script src="index.js"></script>
 
 
 
